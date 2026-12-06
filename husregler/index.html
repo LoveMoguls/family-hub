@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Husreglerna</title>
+<style>
+:root{
+  --bg:#efefef; --card:#fff; --ink:#191824; --muted:#6b6a75;
+  --green:#0b3b24; --gold:#f2c14e;
+  --n0:#d9695f; --n1:#f2c4c0; --n2:#f1e2a8; --n3:#cfe5c8; --n4:#a8d29c; --na:#e4e4e4;
+  --red-bg:#f6d6d3; --red-ink:#a83a30; --ask-bg:#f1e6c4; --ask-ink:#7a6420;
+  --r:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.kicker{color:var(--muted);font-size:15px}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:600;font-size:14px}
+h1{font-size:clamp(32px,6vw,48px);font-weight:500;margin:6px 0 4px;letter-spacing:-.5px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:17px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.who button{font:inherit;border:0;border-radius:999px;padding:10px 18px;background:#fff;cursor:pointer;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.who button[aria-pressed="true"]{background:var(--green);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:20px 22px;grid-column:span 12}
+.c6{grid-column:span 6}.c7{grid-column:span 7}.c5{grid-column:span 5}
+@media(max-width:820px){.c6,.c7,.c5{grid-column:span 12}}
+.card h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:baseline}
+.card h2 .n{color:var(--muted);font-weight:500}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.dark{background:var(--green);color:#fff}
+.dark h2 .n{color:var(--gold)} .dark .sub{color:#cfe0d6}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+@media(max-width:640px){.rules{grid-template-columns:1fr}}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.5px;border-radius:999px;padding:5px 12px;min-width:76px;text-align:center}
+.b-red{background:var(--red-bg);color:var(--red-ink)} .b-ask{background:var(--ask-bg);color:var(--ask-ink)}
+.rule b{margin-right:4px}
+ol.floor{margin:0;padding:0;list-style:none;counter-reset:f}
+ol.floor li{counter-increment:f;padding:6px 0;border-top:1px solid #eee}
+ol.floor li:first-child{border-top:0}
+ol.floor li::before{content:counter(f);display:inline-block;width:22px;color:var(--muted)}
+.dark ul{margin:0;padding-left:20px} .dark li{padding:3px 0}
+table{width:100%;border-collapse:separate;border-spacing:2px;font-size:14px}
+th{text-align:left;font-weight:600;background:#e6e6e6;padding:7px 9px}
+td{padding:7px 9px;background:#f6f6f6}
+td.lv{text-align:center;font-weight:600}
+.N0{background:var(--n0)!important;color:#fff}.N1{background:var(--n1)!important}.N2{background:var(--n2)!important}.N3{background:var(--n3)!important}.N4{background:var(--n4)!important}.NA{background:var(--na)!important;color:var(--muted)}
+.dim{opacity:.28}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+@media(max-width:640px){.levels{grid-template-columns:1fr 1fr}}
+.lvl{border-radius:12px;padding:12px}
+.lvl strong{display:block;font-size:15px}.lvl span{font-size:13px}
+.screen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.screen{grid-template-columns:1fr}}
+.kid{border-radius:14px;background:#f6f6f6;padding:14px;text-align:center}
+.kid .h{font-size:30px;font-weight:700}
+.kid .nm{font-weight:600}
+.kid.on{outline:3px solid var(--green)}
+.never{margin-top:12px;background:var(--red-bg);color:var(--red-ink);border-radius:12px;padding:10px 14px;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bd{border-radius:14px;padding:14px;background:#f6f6f6;text-align:center}
+.bd .ic{font-size:30px}.bd b{display:block;margin:4px 0 2px}.bd span{font-size:13px;color:var(--muted)}
+.bd.secret{background:var(--ask-bg)}
+.jar{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.jarvis{width:110px;height:140px;border:4px solid #fff;border-top-width:10px;border-radius:14px 14px 26px 26px;position:relative;overflow:hidden;flex:0 0 auto}
+.jarvis i{position:absolute;left:0;right:0;bottom:0;height:62%;background:repeating-radial-gradient(circle at 20% 30%,var(--gold) 0 7px,#e0a92e 7px 9px,var(--gold) 9px 14px)}
+.ex{display:grid;gap:10px}
+.exi{background:#f6f6f6;border-radius:12px;padding:12px 14px}
+.exi b{color:var(--green)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.steps span{background:#fff;border-radius:8px;padding:4px 8px}
+footer{color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">🏠 Familjen · Husregler</div>
+  <div class="pill">Husregler 1.0</div>
+</header>
+<h1>Husreglerna</h1>
+<p class="lead">Några saker gör vi alltid. Några kan vi prata om. Och visar du att du klarar det, får du mer frihet.</p>
+
+<div class="who" role="group" aria-label="Vem är du?">
+  <button data-kid="alla" aria-pressed="true">Alla</button>
+  <button data-kid="charles" aria-pressed="false">Yngst</button>
+  <button data-kid="bella" aria-pressed="false">Mellan</button>
+  <button data-kid="vanessa" aria-pressed="false">Äldst</button>
+</div>
+
+<div class="grid">
+
+<section class="card">
+  <h2><span class="n">1</span> Röda linjer</h2>
+  <p class="sub">ALLTID gäller alltid. FRÅGA går att be om, och då bestämmer vi tillsammans.</p>
+  <div class="rules">
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R1</b>Ingen skriker, slår eller sparkar. Vi pratar lugnt.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R2</b>Ingen skärm vid maten, efter läggdags eller på skoltid.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R3</b>Ingen tar andras saker utan att fråga.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R4</b>Ingen går in i någons rum utan att knacka.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R5</b>Läxan skjuts inte upp till sista kvällen.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R6</b>Vi ljuger inte om var vi är eller med vem.</div></div>
+    <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R7</b>Extra skärmtid, t.ex. film- eller spelkväll.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R8</b>Inga lösenord eller adress till främlingar på nätet.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R9</b>Inga elaka ord om varandra, inte heller på nätet.</div></div>
+    <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R10</b>Senare läggdags på helgen.</div></div>
+    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R11</b>Inga köp i appar eller spel utan en vuxens ok.</div></div>
+    <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R12</b>Kompisar som sover över.</div></div>
+  </div>
+</section>
+
+<section class="card c7">
+  <h2><span class="n">2</span> Grunden, varje dag</h2>
+  <p class="sub">8 självklarheter</p>
+  <ol class="floor">
+    <li><b>Säg snälla och tack.</b> Vi är artiga mot varandra, även när vi är arga.</li>
+    <li><b>Inget skrik.</b> Vi pratar med normal röst i hela huset.</li>
+    <li><b>Fråga om du kan hjälpa till.</b> Se vad som behöver göras och erbjud dig.</li>
+    <li><b>Läxan först.</b> Läxor blir klara i tid, före skärm och kompisar.</li>
+    <li><b>Lämna det som du hittade det.</b> Disk, kläder och saker tillbaka på plats.</li>
+    <li><b>Skärmtid inom din nivå.</b> Se rutan bredvid.</li>
+    <li><b>Duscha i tid.</b> På kvällen före läggdags, och max 10 minuter.</li>
+    <li><b>Säg till.</b> Något gick sönder? Säg det direkt, det är lugnt.</li>
+  </ol>
+</section>
+
+<section class="card c5">
+  <h2><span class="n">3</span> Skärmtid</h2>
+  <p class="sub">Fritid, per dag · Efter Folkhälsomyndighetens tumregel</p>
+  <div class="screen">
+    <div class="kid" data-kid="charles"><div class="h">1–2 h</div><div class="nm">Yngst</div></div>
+    <div class="kid" data-kid="bella"><div class="h">2–3 h</div><div class="nm">Mellan</div></div>
+    <div class="kid" data-kid="vanessa"><div class="h">2–3 h</div><div class="nm">Äldst</div></div>
+  </div>
+  <div class="never">Aldrig: vid maten, efter läggdags eller på skoltid.</div>
+  <p class="sub" style="margin:12px 0 0">Vi kollar skärmtiden tillsammans på söndagsmötet.</p>
+</section>
+
+<section class="card c6">
+  <h2><span class="n">4</span> Vem klarar vad?</h2>
+  <p class="sub">Lägre nivå går alltid bra</p>
+  <table id="matrix">
+    <thead><tr><th>Syssla</th><th data-kid="charles">Yngst</th><th data-kid="bella">Mellan</th><th data-kid="vanessa">Äldst</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="card c6">
+  <h2><span class="n">5</span> Nivåerna</h2>
+  <p class="sub">Nivån gäller en syssla i taget</p>
+  <div class="levels">
+    <div class="lvl N0"><strong>N0</strong><span>Vi gör det tillsammans</span></div>
+    <div class="lvl N1"><strong>N1 Nybörjare</strong><span>En vuxen visar hur</span></div>
+    <div class="lvl N2"><strong>N2 Lärling</strong><span>En påminnelse, sen gör du klart</span></div>
+    <div class="lvl N3"><strong>N3 Proffs</strong><span>Du gör själv, vi kollar efteråt</span></div>
+    <div class="lvl N4"><strong>N4 Mästare</strong><span>Du gör det utan att någon säger till</span></div>
+  </div>
+  <h3 style="margin:18px 0 6px;font-size:16px">Så går du upp en nivå</h3>
+  <div class="steps"><span>Klara sysslan</span>→<span>2 veckor utan påminnelse</span>→<span>+1 nivå 🎉</span></div>
+  <p class="sub" style="margin-top:10px">Bryter du en röd linje går du ner en nivå tills du visat att du klarar det igen.</p>
+</section>
+
+<section class="card dark c6">
+  <h2><span class="n">6</span> Burken: vi fyller den tillsammans</h2>
+  <p class="sub">En stjärna = en kula i burken</p>
+  <div class="jar">
+    <div class="jarvis" aria-hidden="true"><i></i></div>
+    <ul>
+      <li>Liten syssla 1 ⭐, mellan 2 ⭐, stor 3 ⭐</li>
+      <li>Utan påminnelse +1 ⭐ · Hjälpte någon +2 ⭐</li>
+      <li>Full burk: ni väljer fredagsfilm, söndagsmiddag eller nästa utflykt</li>
+      <li>Belöningen är frihet och tid, inte pengar</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card c6">
+  <h2><span class="n">7</span> Exempel</h2>
+  <p class="sub">Så kan det se ut i vardagen</p>
+  <div class="ex">
+    <div class="exi"><b>Diskmaskinen.</b> Den yngsta tömmer den varje dag i två veckor utan att någon säger till och går från N3 till N4 och blir Diskmästare. +1 ⭐ varje gång.</div>
+    <div class="exi"><b>Fredagskväll.</b> Mellanbarnet vill se en film till efter sin skärmtid. Det är R7, en FRÅGA-regel, så man frågar och vi bestämmer ihop.</div>
+    <div class="exi"><b>Läxan.</b> Den äldsta har prov på torsdag och planerar pluggandet på söndagsmötet så att det inte blir sista kvällen (R5).</div>
+    <div class="exi"><b>Skärm efter läggdags.</b> Det är en ALLTID-regel. Mobilen laddas utanför sovrummet, för alla.</div>
+  </div>
+</section>
+
+<section class="card c6">
+  <h2><span class="n">8</span> Märken att låsa upp</h2>
+  <p class="sub">9 vanliga · 3 hemliga</p>
+  <div class="badges">
+    <div class="bd"><div class="ic">🍽️</div><b>Diskmästare</b><span>Diskmaskinen 4 veckor utan påminnelse</span></div>
+    <div class="bd"><div class="ic">📚</div><b>Läxhjälte</b><span>Alla läxor klara i tid en månad</span></div>
+    <div class="bd"><div class="ic">🧹</div><b>Rumsproffs</b><span>Städat rum varje söndag i en månad</span></div>
+    <div class="bd"><div class="ic">📵</div><b>Skärmkoll</b><span>Inom sin skärmtid i 30 dagar</span></div>
+    <div class="bd"><div class="ic">🚿</div><b>Duschmästare</b><span>I tid och kort i två veckor</span></div>
+    <div class="bd"><div class="ic">👕</div><b>Tvättproffs</b><span>Egen tvätt vikt en månad</span></div>
+    <div class="bd"><div class="ic">👩‍🍳</div><b>Kockgesäll</b><span>Lagat en middag till familjen</span></div>
+    <div class="bd"><div class="ic">🤫</div><b>Lugn röst</b><span>En hel vecka utan skrik</span></div>
+    <div class="bd"><div class="ic">🌅</div><b>Morgonstjärna</b><span>Upp och klar i tid en vecka</span></div>
+    <div class="bd secret"><div class="ic">❓</div><b>Hemligt</b><span>När någon märker att du hjälpt till</span></div>
+    <div class="bd secret"><div class="ic">❓</div><b>Hemligt</b><span>En överraskning</span></div>
+    <div class="bd secret"><div class="ic">❓</div><b>Hemligt</b><span>Hitta på ditt eget och föreslå det</span></div>
+  </div>
+</section>
+
+<section class="card c6">
+  <h2><span class="n">9</span> Familjemötet varje söndag</h2>
+  <p class="sub">15 minuter, med fika</p>
+  <ol class="floor">
+    <li><b>Egen koll.</b> Varje barn markerar sin vecka själv först.</li>
+    <li><b>Beröm.</b> En konkret sak som gick bra, för var och en.</li>
+    <li><b>Nivå upp eller ner.</b> Nya nivåer, streaks och märken.</li>
+    <li><b>Skärmtid.</b> Höll alla sin nivå? Vi kollar ihop.</li>
+    <li><b>Burken.</b> Hur nära är vi en belöning?</li>
+    <li><b>Önskemål.</b> Barnen får föreslå en ändring i reglerna.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2><span class="n">10</span> Vill du ha mer frihet?</h2>
+  <p class="sub">Frihet förtjänar man, och den kan också gå tillbaka</p>
+  <table>
+    <thead><tr><th>Typ</th><th>När</th><th>Vem bestämmer</th><th>Svar</th></tr></thead>
+    <tbody>
+      <tr><td><b>Förtjänat</b></td><td>Klarat en syssla utan påminnelse i 2 veckor: +1 nivå</td><td>En förälder</td><td>Samma dag</td></tr>
+      <tr><td><b>Mer frihet</b></td><td>Senare läggdags, mer skärmtid, mer egen tid ute</td><td>Båda föräldrarna</td><td>Inom en vecka</td></tr>
+      <tr><td><b>FRÅGA-regler</b></td><td>R7, R10 eller R12, eller en ny regel</td><td>Familjemötet</td><td>Vid mötet</td></tr>
+      <tr><td><b>Akut</b></td><td>Något har hänt</td><td>Ring en vuxen direkt</td><td>Direkt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+<footer>Husregler 1.0 · december 2026 · Gäller hela familjen · Förslag på ändringar tar vi upp på familjemötet</footer>
+</div>
+
+<script>
+const chores=[
+ ["Tömma diskmaskinen","N3","N4","N4"],["Disk in i maskinen","N2","N4","N4"],
+ ["Duka och duka av","N3","N4","N4"],["Städa sitt rum","N2","N3","N4"],
+ ["Bädda sängen","N3","N4","N4"],["Smutstvätt i korgen","N4","N4","N4"],
+ ["Vika och lägga in tvätt","N1","N3","N4"],["Dammsuga","N1","N3","N4"],
+ ["Sopor och pant","N2","N4","N4"],["Läxor klara i tid","N2","N4","N4"],
+ ["Erbjuda hjälp","N4","N4","N4"],["Laga en enkel middag","N0","N2","N3"],
+ ["Duscha, borsta tänder","N3","N4","N4"]];
+const kids=["charles","bella","vanessa"];
+const tb=document.querySelector("#matrix tbody");
+chores.forEach(r=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${r[0]}</td>`+r.slice(1).map((v,i)=>`<td class="lv ${v}" data-kid="${kids[i]}">${v}</td>`).join("");
+  tb.appendChild(tr);
+});
+document.querySelectorAll(".who button").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.kid;
+  document.querySelectorAll(".who button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("#matrix [data-kid], .kid[data-kid]").forEach(el=>{
+    const on=k==="alla"||el.dataset.kid===k;
+    el.classList.toggle("dim",!on);
+    if(el.classList.contains("kid")) el.classList.toggle("on",k!=="alla"&&on);
+  });
+}));
+</script>
+</body>
+</html>
