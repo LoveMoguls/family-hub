@@ -69,6 +69,10 @@ td.lv{text-align:center;font-weight:600}
 .jarvis{width:110px;height:140px;border:4px solid #fff;border-top-width:10px;border-radius:14px 14px 26px 26px;position:relative;overflow:hidden;flex:0 0 auto}
 .jarvis i{position:absolute;left:0;right:0;bottom:0;height:62%;background:repeating-radial-gradient(circle at 20% 30%,var(--gold) 0 7px,#e0a92e 7px 9px,var(--gold) 9px 14px)}
 .ex{display:grid;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.w{border-radius:14px;padding:14px}.w b{display:block;font-size:22px;margin-bottom:4px}.w span{font-size:14px}
+.w-al{background:var(--n3)}.w-fr{background:var(--n2)}.w-ad{background:var(--red-bg);color:var(--red-ink)}
 .exi{background:#f6f6f6;border-radius:12px;padding:12px 14px}
 .exi b{color:var(--green)}
 .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin-top:6px}
@@ -95,26 +99,38 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
 <div class="grid">
 
 <section class="card">
+  <h2><span class="n">★</span> Det enkla först</h2>
+  <p class="sub">Vi är ett lag. Ju mer du visar att du klarar, desto mer frihet får du.</p>
+  <div class="three">
+    <div class="w w-al"><b>Alltid</b><span>Grunden vi gör varje dag. Läxan först, duscha i tid.</span></div>
+    <div class="w w-fr"><b>Fråga</b><span>Går att be om, vi bestämmer ihop. Senare läggdags på helgen.</span></div>
+    <div class="w w-ad"><b>Aldrig</b><span>Röda linjer som gäller alla. Ingen skärm efter läggdags.</span></div>
+  </div>
+  <p style="margin:14px 0 0">🎮 <b>Som i ett spel:</b> klarar du något utan påminnelse går du upp en nivå. Bryter du en röd linje går du ner en.</p>
+  <p class="sub" style="margin:8px 0 0">Vecka 1: bara de tre orden och söndagsmötet. Vecka 2: nivåerna. Vecka 3: stjärnor, streaks och märken.</p>
+</section>
+
+<section class="card">
   <h2><span class="n">1</span> Röda linjer</h2>
-  <p class="sub">ALLTID gäller alltid. FRÅGA går att be om, och då bestämmer vi tillsammans.</p>
+  <p class="sub">ALDRIG gäller alla, alltid. FRÅGA går att be om, och då bestämmer vi tillsammans.</p>
   <div class="rules">
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R1</b>Ingen skriker, slår eller sparkar. Vi pratar lugnt.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R2</b>Ingen skärm vid maten, efter läggdags eller på skoltid.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R3</b>Ingen tar andras saker utan att fråga.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R4</b>Ingen går in i någons rum utan att knacka.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R5</b>Läxan skjuts inte upp till sista kvällen.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R6</b>Vi ljuger inte om var vi är eller med vem.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R1</b>Ingen skriker, slår eller sparkar. Vi pratar lugnt.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R2</b>Ingen skärm vid maten, efter läggdags eller på skoltid.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R3</b>Ingen tar andras saker utan att fråga.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R4</b>Ingen går in i någons rum utan att knacka.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R5</b>Läxan skjuts inte upp till sista kvällen.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R6</b>Vi ljuger inte om var vi är eller med vem.</div></div>
     <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R7</b>Extra skärmtid, t.ex. film- eller spelkväll.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R8</b>Inga lösenord eller adress till främlingar på nätet.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R9</b>Inga elaka ord om varandra, inte heller på nätet.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R8</b>Inga lösenord eller adress till främlingar på nätet.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R9</b>Inga elaka ord om varandra, inte heller på nätet.</div></div>
     <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R10</b>Senare läggdags på helgen.</div></div>
-    <div class="rule"><span class="badge b-red">ALLTID</span><div><b>R11</b>Inga köp i appar eller spel utan en vuxens ok.</div></div>
+    <div class="rule"><span class="badge b-red">ALDRIG</span><div><b>R11</b>Inga köp i appar eller spel utan en vuxens ok.</div></div>
     <div class="rule"><span class="badge b-ask">FRÅGA</span><div><b>R12</b>Kompisar som sover över.</div></div>
   </div>
 </section>
 
 <section class="card c7">
-  <h2><span class="n">2</span> Grunden, varje dag</h2>
+  <h2><span class="n">2</span> Grunden: alltid</h2>
   <p class="sub">8 självklarheter</p>
   <ol class="floor">
     <li><b>Säg snälla och tack.</b> Vi är artiga mot varandra, även när vi är arga.</li>
@@ -185,7 +201,7 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
     <div class="exi"><b>Diskmaskinen.</b> Den yngsta tömmer den varje dag i två veckor utan att någon säger till och går från N3 till N4 och blir Diskmästare. +1 ⭐ varje gång.</div>
     <div class="exi"><b>Fredagskväll.</b> Mellanbarnet vill se en film till efter sin skärmtid. Det är R7, en FRÅGA-regel, så man frågar och vi bestämmer ihop.</div>
     <div class="exi"><b>Läxan.</b> Den äldsta har prov på torsdag och planerar pluggandet på söndagsmötet så att det inte blir sista kvällen (R5).</div>
-    <div class="exi"><b>Skärm efter läggdags.</b> Det är en ALLTID-regel. Mobilen laddas utanför sovrummet, för alla.</div>
+    <div class="exi"><b>Skärm efter läggdags.</b> Det är en ALDRIG-regel. Mobilen laddas utanför sovrummet, för alla.</div>
   </div>
 </section>
 
@@ -241,12 +257,12 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
 
 <script>
 const chores=[
- ["Tömma diskmaskinen","N3","N4","N4"],["Disk in i maskinen","N2","N4","N4"],
- ["Duka och duka av","N3","N4","N4"],["Städa sitt rum","N2","N3","N4"],
- ["Bädda sängen","N3","N4","N4"],["Smutstvätt i korgen","N4","N4","N4"],
+ ["Diskmaskinen","N2","N4","N4"],["Duka och duka av","N3","N4","N4"],
+ ["Rum och säng","N2","N3","N4"],["Packa skol- och träningsväska","N2","N4","N4"],
  ["Vika och lägga in tvätt","N1","N3","N4"],["Dammsuga","N1","N3","N4"],
- ["Sopor och pant","N2","N4","N4"],["Läxor klara i tid","N2","N4","N4"],
- ["Erbjuda hjälp","N4","N4","N4"],["Laga en enkel middag","N0","N2","N3"],
+ ["Sopor och pant","N2","N4","N4"],["Läxschema för veckan","N1","N3","N4"],
+ ["Kratta löv","N2","N3","N4"],["Klippa gräset","N0","N2","N3"],
+ ["Hjälpa till ute","N2","N3","N4"],["Laga en enkel middag","N0","N2","N3"],
  ["Duscha, borsta tänder","N3","N4","N4"]];
 const kids=["charles","bella","vanessa"];
 const tb=document.querySelector("#matrix tbody");
