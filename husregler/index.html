@@ -68,6 +68,15 @@ td.lv{text-align:center;font-weight:600}
 .jar{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .jarvis{width:110px;height:140px;border:4px solid #fff;border-top-width:10px;border-radius:14px 14px 26px 26px;position:relative;overflow:hidden;flex:0 0 auto}
 .jarvis i{position:absolute;left:0;right:0;bottom:0;height:62%;background:repeating-radial-gradient(circle at 20% 30%,var(--gold) 0 7px,#e0a92e 7px 9px,var(--gold) 9px 14px)}
+.tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid #ddd}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--green)}
+.panel[hidden]{display:none}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{padding:7px 0;border-top:1px solid #eee;display:flex;gap:10px;align-items:flex-start}
+.todo li:first-child{border-top:0}
+.todo input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:0 0 auto}
+.todo input:checked+span{color:var(--muted);text-decoration:line-through}
 .ex{display:grid;gap:10px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:640px){.three{grid-template-columns:1fr}}
@@ -89,6 +98,12 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
 <h1>Husreglerna</h1>
 <p class="lead">Några saker gör vi alltid. Några kan vi prata om. Och visar du att du klarar det, får du mer frihet.</p>
 
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="regler">Reglerna</button>
+  <button role="tab" aria-selected="false" data-tab="vuxna">För föräldrarna</button>
+</div>
+
+<div class="panel" id="p-regler">
 <div class="who" role="group" aria-label="Vem är du?">
   <button data-kid="alla" aria-pressed="true">Alla</button>
   <button data-kid="charles" aria-pressed="false">Yngst</button>
@@ -134,7 +149,7 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
   <p class="sub">8 självklarheter</p>
   <ol class="floor">
     <li><b>Säg snälla och tack.</b> Vi är artiga mot varandra, även när vi är arga.</li>
-    <li><b>Inget skrik.</b> Vi pratar med normal röst i hela huset.</li>
+    <li><b>Packa kvällen innan.</b> Väskor och kläder klara före läggdags.</li>
     <li><b>Fråga om du kan hjälpa till.</b> Se vad som behöver göras och erbjud dig.</li>
     <li><b>Läxan först.</b> Läxor blir klara i tid, före skärm och kompisar.</li>
     <li><b>Lämna det som du hittade det.</b> Disk, kläder och saker tillbaka på plats.</li>
@@ -252,6 +267,55 @@ footer{color:var(--muted);font-size:13px;margin-top:22px}
 </section>
 
 </div>
+</div>
+
+<div class="panel" id="p-vuxna" hidden>
+<div class="grid">
+<section class="card c6">
+  <h2><span class="n">A</span> Komma överens om</h2>
+  <p class="sub">Besluten vi tar innan vi visar reglerna för barnen, så att vi säger samma sak</p>
+  <ul class="todo">
+    <li><input type="checkbox" id="a1"><span>Varför vi gör det här, i en mening vi båda står för</span></li>
+    <li><input type="checkbox" id="a2"><span>De nio ALDRIG-reglerna: stryk eller lägg till innan start</span></li>
+    <li><input type="checkbox" id="a3"><span>De tre FRÅGA-reglerna: vem svarar, och när svaret är ja</span></li>
+    <li><input type="checkbox" id="a4"><span>Skärmtid per barn på fritid, och om helgen får vara annorlunda</span></li>
+    <li><input type="checkbox" id="a5"><span>Läggtider på vardagar och helger för varje barn</span></li>
+    <li><input type="checkbox" id="a6"><span>Vad en stjärna är värd, och hur stor burken är</span></li>
+    <li><input type="checkbox" id="a7"><span>Vilka belöningar som finns: frihet och tid, inte pengar</span></li>
+    <li><input type="checkbox" id="a8"><span>Vad som händer när en röd linje bryts, och att vi säger det lugnt</span></li>
+    <li><input type="checkbox" id="a9"><span>Om veckopengen hänger ihop med sysslorna eller inte</span></li>
+    <li><input type="checkbox" id="a10"><span>Att vi själva följer reglerna: ingen mobil vid maten för oss heller</span></li>
+    <li><input type="checkbox" id="a11"><span>Vem som leder söndagsmötet, och om vi turas om</span></li>
+  </ul>
+</section>
+<section class="card c6">
+  <h2><span class="n">B</span> Fixa före vecka 1</h2>
+  <p class="sub">Praktiska saker</p>
+  <ul class="todo">
+    <li><input type="checkbox" id="f1"><span>Lås YouTube på tv:n med en PIN-kod</span></li>
+    <li><input type="checkbox" id="f2"><span>Kod på de vuxnas telefoner som barnen inte kan, och telefonerna hos oss på morgonen</span></li>
+    <li><input type="checkbox" id="f3"><span>En laddplats i köket där alla mobiler sover på natten</span></li>
+    <li><input type="checkbox" id="f4"><span>Ställ in Skärmtid på barnens telefoner: vilotid från läggdags till skolan</span></li>
+    <li><input type="checkbox" id="f5"><span>Skriv ut fusklappen och sätt den på kylen</span></li>
+    <li><input type="checkbox" id="f6"><span>Köp en glasburk och kulor till stjärnorna</span></li>
+    <li><input type="checkbox" id="f7"><span>En timer i köket till morgonuppdraget</span></li>
+    <li><input type="checkbox" id="f8"><span>Lägg in söndagsmötet som återkommande händelse i kalendern</span></li>
+    <li><input type="checkbox" id="f9"><span>Senare: en familjekanal i Telegram med en bot för påminnelser</span></li>
+  </ul>
+</section>
+<section class="card">
+  <h2><span class="n">C</span> Startplan</h2>
+  <ol class="floor">
+    <li><b>Vecka 1.</b> Visa de tre orden Alltid, Fråga och Aldrig. Ha det första söndagsmötet.</li>
+    <li><b>Vecka 2.</b> Inför nivåerna och schemat för vem som klarar vad.</li>
+    <li><b>Vecka 3.</b> Starta burken, stjärnorna, streaks och märkena.</li>
+    <li><b>Efter en månad.</b> Se över reglerna på mötet och låt barnen föreslå ändringar.</li>
+  </ol>
+  <p class="sub" style="margin:10px 0 0">Bockarna sparas bara i den här webbläsaren.</p>
+</section>
+</div>
+</div>
+
 <footer>Husregler 1.0 · december 2026 · Gäller hela familjen · Förslag på ändringar tar vi upp på familjemötet</footer>
 </div>
 
@@ -280,6 +344,17 @@ document.querySelectorAll(".who button").forEach(b=>b.addEventListener("click",(
     if(el.classList.contains("kid")) el.classList.toggle("on",k!=="alla"&&on);
   });
 }));
+
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.getElementById("p-regler").hidden=b.dataset.tab!=="regler";
+  document.getElementById("p-vuxna").hidden=b.dataset.tab!=="vuxna";
+}));
+let saved={};try{saved=JSON.parse(localStorage.getItem("husregler-todo")||"{}")}catch(e){}
+document.querySelectorAll(".todo input").forEach(c=>{
+  c.checked=!!saved[c.id];
+  c.addEventListener("change",()=>{saved[c.id]=c.checked;try{localStorage.setItem("husregler-todo",JSON.stringify(saved))}catch(e){}});
+});
 </script>
 </body>
 </html>
